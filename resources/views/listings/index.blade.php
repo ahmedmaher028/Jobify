@@ -1,23 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jobify | Find Your Next Great Job</title>
-</head>
-<body>
-  <h1>Jobify</h1>
+<x-layout>
+  @include('partials._hero')
+  @include('partials._search')
 
-  @forelse($listings as $listing)
-  <article>
-    <h2><a href="/listings/{{ $listing->id }}">{{ $listing->title }}</a></h2>
-    <p>{{ $listing->company }} - {{ $listing->location }}</p>
-    <p>{{ $listing->tags }}</p>
-  </article>
-  @empty
-  <p>No listings found</p>
-  @endforelse
+  <section id="find-jobs">
+    <h2 class="flex items-center gap-2 text-sm font-semibold text-white mb-4">
+      <span class="w-2.5 h-2.5 rounded-[2px] bg-white"></span> Find Jobs
+    </h2>
 
-  {{ $listings->links() }}
-</body>
-</html>
+    <div class="space-y-3">
+      @forelse($listings as $listing)
+      <x-listing-card :listing="$listing" />
+      @empty
+      <p class="text-gray-500">No listings found</p>
+      @endforelse
+    </div>
+
+    <div class="mt-6">
+      {{ $listings->links() }}
+    </div>
+  </section>
+</x-layout>
