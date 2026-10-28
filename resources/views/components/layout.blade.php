@@ -46,6 +46,10 @@
           <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
         </li>
       </ul>
+
+      <a href="/listings/create" class="inline-flex items-center gap-2 font-semibold text-white hover:text-jobify transition whitespace-nowrap">
+        <span class="w-2.5 h-2.5 rounded-[2px] bg-jobify"></span> Post a Job
+      </a>
     </div>
   </nav>
 
@@ -58,6 +62,7 @@
       <p>Copyright &copy; {{ date('Y') }} Jobify. All rights reserved.</p>
       <div class="flex items-center gap-5">
         <a href="/" class="hover:text-jobify transition">Jobs</a>
+        <a href="/listings/create" class="text-gray-300 hover:text-jobify transition">Post a Job</a>
       </div>
     </div>
   </footer>

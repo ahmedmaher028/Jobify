@@ -1,7 +1,19 @@
 @props(['listing'])
 
+@php
+  $logoUrl = $listing->logo_url;
+@endphp
+
 <div
   class="group relative flex flex-col sm:flex-row sm:items-center gap-4 bg-panel border border-white/5 rounded-2xl p-5 hover:border-jobify transition">
+  <div class="w-16 h-16 shrink-0 rounded-xl bg-white grid place-items-center overflow-hidden">
+    @if($logoUrl)
+    <img class="w-full h-full object-contain p-2" src="{{ $logoUrl }}" alt="{{ $listing->company }}" />
+    @else
+    <span class="text-jobify text-2xl font-black">{{ strtoupper(substr($listing->company, 0, 1)) }}</span>
+    @endif
+  </div>
+
   <div class="flex-1 min-w-0">
     <div class="text-xs text-gray-500">
       {{ $listing->company }}

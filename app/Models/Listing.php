@@ -27,4 +27,14 @@ class Listing extends Model
     public function user() {
         return $this->belongsTo(User::class, 'user_id');
     }
+
+    public function getLogoUrlAttribute(): ?string {
+        if (!$this->logo) {
+            return null;
+        }
+
+        return str_starts_with($this->logo, 'images/')
+            ? asset($this->logo)
+            : asset('storage/' . $this->logo);
+    }
 }
