@@ -1,5 +1,7 @@
 <x-layout>
-  @include('partials._hero')
+  @if (!Auth::check())
+    @include('partials._hero')
+  @endif
 
   @include('partials._search')
 

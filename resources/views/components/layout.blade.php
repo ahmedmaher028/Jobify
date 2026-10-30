@@ -41,15 +41,38 @@
         <span class="text-xl font-extrabold tracking-tight text-white">Jobify<span class="text-jobify">.</span></span>
       </a>
 
-      <ul class="flex items-center gap-7 text-sm font-medium text-gray-400">
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-400 absolute left-1/2 -translate-x-1/2">
         <li>
           <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
         </li>
       </ul>
 
-      <a href="/listings/create" class="inline-flex items-center gap-2 font-semibold text-white hover:text-jobify transition whitespace-nowrap">
-        <span class="w-2.5 h-2.5 rounded-[2px] bg-jobify"></span> Post a Job
-      </a>
+      <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
+        @auth
+        <span class="hidden xl:inline text-gray-500">Hi, <span class="text-gray-200 font-semibold">{{ auth()->user()->name }}</span></span>
+        <a href="/listings/manage" class="text-gray-400 hover:text-white transition" title="Manage Listings">
+          <i class="fa-solid fa-gear"></i><span class="hidden sm:inline"> Manage</span>
+        </a>
+        <form class="inline" method="POST" action="/logout">
+          @csrf
+          <button type="submit" class="text-gray-400 hover:text-white transition">
+            <i class="fa-solid fa-door-closed"></i><span class="hidden sm:inline"> Logout</span>
+          </button>
+        </form>
+        @else
+        <a href="/login" class="text-gray-400 hover:text-white transition">Login</a>
+        <a href="/register" class="hidden sm:inline text-gray-400 hover:text-white transition">Register</a>
+        @endauth
+        <a href="/listings/create" class="inline-flex items-center gap-2 font-semibold text-white hover:text-jobify transition whitespace-nowrap">
+          <span class="w-2.5 h-2.5 rounded-[2px] bg-jobify"></span> Post a Job
+        </a>
+      </div>
+    </div>
+
+    <div class="md:hidden border-t border-white/5">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-6 text-xs font-medium text-gray-400 overflow-x-auto">
+        <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
+      </div>
     </div>
   </nav>
 
