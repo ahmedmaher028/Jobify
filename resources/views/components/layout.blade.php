@@ -45,6 +45,9 @@
         <li>
           <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
         </li>
+        <li>
+          <a href="/companies" class="{{ request()->is('companies*') ? 'text-white' : 'hover:text-white transition' }}">Companies</a>
+        </li>
       </ul>
 
       <div class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm">
@@ -72,6 +75,7 @@
     <div class="md:hidden border-t border-white/5">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-6 text-xs font-medium text-gray-400 overflow-x-auto">
         <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
+        <a href="/companies" class="{{ request()->is('companies*') ? 'text-white' : 'hover:text-white transition' }}">Companies</a>
       </div>
     </div>
   </nav>
@@ -85,6 +89,7 @@
       <p>Copyright &copy; {{ date('Y') }} Jobify. All rights reserved.</p>
       <div class="flex items-center gap-5">
         <a href="/" class="hover:text-jobify transition">Jobs</a>
+        <a href="/companies" class="hover:text-jobify transition">Companies</a>
         <a href="/listings/create" class="text-gray-300 hover:text-jobify transition">Post a Job</a>
       </div>
     </div>
