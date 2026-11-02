@@ -33,6 +33,11 @@ class Listing extends Model
         return $this->belongsTo(Company::class, 'company_id');
     }
 
+    // Relationship To Applications
+    public function applications() {
+        return $this->hasMany(Application::class);
+    }
+
     public function getLogoUrlAttribute(): ?string {
         if (!$this->logo) {
             return null;

@@ -46,4 +46,9 @@ class User extends Authenticatable
     public function listings() {
         return $this->hasMany(Listing::class, 'user_id');
     }
+
+    // Relationship With Job Applications
+    public function applications() {
+        return $this->hasMany(Application::class, 'user_id');
+    }
 }
