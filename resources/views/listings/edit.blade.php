@@ -17,6 +17,9 @@
         @error('company')
         <p class="text-red-400 text-xs mt-1">{{$message}}</p>
         @enderror
+        <p class="text-[11px] text-gray-500 mt-2">
+          <i class="fa-solid fa-circle-info mr-1 text-jobify"></i> The listing will be linked to the matching company profile automatically.
+        </p>
       </div>
 
       <div class="mb-6">
@@ -89,8 +92,8 @@
           name="logo" />
 
         <div class="w-24 h-24 rounded-xl bg-white grid place-items-center overflow-hidden mt-4">
-          @if($listing->logo_url)
-          <img class="w-full h-full object-contain p-2" src="{{ $listing->logo_url }}" alt="{{ $listing->company }}" />
+          @if($listing->display_logo_url)
+          <img class="w-full h-full object-contain p-2" src="{{ $listing->display_logo_url }}" alt="{{ $listing->company }}" />
           @else
           <span class="text-jobify text-3xl font-black">{{ strtoupper(substr($listing->company, 0, 1)) }}</span>
           @endif

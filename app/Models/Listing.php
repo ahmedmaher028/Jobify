@@ -28,6 +28,11 @@ class Listing extends Model
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    // Relationship To Company Profile
+    public function companyProfile() {
+        return $this->belongsTo(Company::class, 'company_id');
+    }
+
     public function getLogoUrlAttribute(): ?string {
         if (!$this->logo) {
             return null;
@@ -36,5 +41,9 @@ class Listing extends Model
         return str_starts_with($this->logo, 'images/')
             ? asset($this->logo)
             : asset('storage/' . $this->logo);
+    }
+
+    public function getDisplayLogoUrlAttribute(): ?string {
+        return $this->logo_url ?? $this->companyProfile?->logo_url;
     }
 }

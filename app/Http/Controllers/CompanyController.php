@@ -19,7 +19,7 @@ class CompanyController extends Controller
     public function show(Company $company)
     {
         $company->loadCount('listings');
-        $listings = $company->listings()->latest()->get();
+        $listings = $company->listings()->with('companyProfile')->latest()->get();
 
         return view('companies.show', [
             'company' => $company,

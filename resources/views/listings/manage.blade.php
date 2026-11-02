@@ -16,8 +16,8 @@
       <div class="flex flex-col lg:flex-row lg:items-center gap-5">
         <div class="flex items-center gap-4 min-w-0 flex-1">
           <div class="w-14 h-14 shrink-0 rounded-xl bg-white grid place-items-center overflow-hidden">
-            @if($listing->logo_url)
-            <img src="{{ $listing->logo_url }}" alt="{{ $listing->company }}" class="w-full h-full object-contain p-2" />
+            @if($listing->display_logo_url)
+            <img src="{{ $listing->display_logo_url }}" alt="{{ $listing->company }}" class="w-full h-full object-contain p-2" />
             @else
             <span class="text-jobify text-xl font-black">{{ strtoupper(substr($listing->company, 0, 1)) }}</span>
             @endif

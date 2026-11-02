@@ -2,21 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Company;
 use App\Models\Listing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ListingController extends Controller
 {
     // Show all listings
     public function index() {
         return view('listings.index', [
-            'listings' => Listing::latest()->filter(request(['tag', 'search']))->paginate(6)
+            'listings' => Listing::with('companyProfile')->latest()->filter(request(['tag', 'search']))->paginate(6)
         ]);
     }
 
     //Show single listing
     public function show(Listing $listing) {
+        $listing->load('companyProfile');
+
         return view('listings.show', [
             'listing' => $listing
         ]);
@@ -38,6 +42,8 @@ class ListingController extends Controller
             'tags' => 'required',
             'description' => 'required'
         ]);
+
+        $formFields['company_id'] = $this->resolveCompany($formFields)->id;
 
         if($request->hasFile('logo')) {
             $formFields['logo'] = $request->file('logo')->store('logos', 'public');
@@ -72,6 +78,8 @@ class ListingController extends Controller
             'description' => 'required'
         ]);
 
+        $formFields['company_id'] = $this->resolveCompany($formFields)->id;
+
         if($request->hasFile('logo')) {
             $formFields['logo'] = $request->file('logo')->store('logos', 'public');
         }
@@ -99,7 +107,19 @@ class ListingController extends Controller
     // Manage Listings
     public function manage() {
         return view('listings.manage', [
-            'listings' => auth()->user()->listings()->latest()->get()
+            'listings' => auth()->user()->listings()->with('companyProfile')->latest()->get()
         ]);
+    }
+
+    private function resolveCompany(array $formFields): Company
+    {
+        return Company::firstOrCreate(
+            ['name' => $formFields['company']],
+            [
+                'slug' => Str::slug($formFields['company']),
+                'location' => $formFields['location'],
+                'website' => $formFields['website'],
+            ]
+        );
     }
 }

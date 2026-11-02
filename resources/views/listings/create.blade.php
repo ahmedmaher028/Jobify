@@ -16,6 +16,9 @@
         @error('company')
         <p class="text-red-400 text-xs mt-1">{{$message}}</p>
         @enderror
+        <p class="text-[11px] text-gray-500 mt-2">
+          <i class="fa-solid fa-circle-info mr-1 text-jobify"></i> A company profile is linked automatically — or created if it's new.
+        </p>
       </div>
 
       <div class="mb-6">
