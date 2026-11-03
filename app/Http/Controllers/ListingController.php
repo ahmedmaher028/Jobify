@@ -100,6 +100,12 @@ class ListingController extends Controller
             Storage::disk('public')->delete($listing->logo);
         }
 
+        foreach($listing->applications as $application) {
+            if($application->cv_path && Storage::disk('public')->exists($application->cv_path)) {
+                Storage::disk('public')->delete($application->cv_path);
+            }
+        }
+
         $listing->delete();
         return redirect('/')->with('message', 'Listing deleted successfully');
     }

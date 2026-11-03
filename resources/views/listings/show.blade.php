@@ -106,6 +106,61 @@
       </x-card>
       @endif
 
+      <x-card class="p-6" id="apply">
+        <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-[2px] bg-jobify"></span> Apply for this role
+        </h2>
+
+        @error('cv')
+        <p class="mt-3 text-xs text-rose-400 bg-rose-400/10 border border-rose-400/20 rounded-lg px-3 py-2">{{ $message }}</p>
+        @enderror
+
+        @auth
+          @if($listing->user_id == auth()->id())
+          <p class="text-sm text-gray-400 mt-3">You posted this job. Review candidates and update their status from your dashboard.</p>
+          @else
+          <p class="text-sm text-gray-400 mt-2">Send your CV to apply. You can track the status from your applications page.</p>
+
+          <form method="POST" action="/listings/{{ $listing->id }}/applications" enctype="multipart/form-data" class="mt-4 space-y-4">
+            @csrf
+            <div>
+              <label for="cv" class="block text-xs font-medium text-gray-300 mb-1.5">CV / Resume <span class="text-rose-400">*</span></label>
+              <input id="cv" type="file" name="cv" accept=".pdf,.doc,.docx" required
+                class="w-full bg-ink border border-white/10 rounded-lg p-2.5 text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:bg-pill file:text-gray-200 file:text-xs hover:file:bg-jobify/20" />
+              <p class="text-[11px] text-gray-500 mt-1.5">PDF, DOC, or DOCX · max 5 MB</p>
+            </div>
+
+            <div>
+              <label for="cover_letter" class="block text-xs font-medium text-gray-300 mb-1.5">
+                Cover letter <span class="text-gray-600">(optional)</span>
+              </label>
+              <textarea id="cover_letter" name="cover_letter" rows="4" maxlength="2000"
+                placeholder="Tell the employer why you're a great fit..."
+                class="w-full bg-ink border border-white/10 rounded-lg p-3 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-jobify">{{ old('cover_letter') }}</textarea>
+              @error('cover_letter')
+              <p class="text-rose-400 text-xs mt-1">{{ $message }}</p>
+              @enderror
+            </div>
+
+            <button type="submit"
+              class="w-full bg-jobify text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-jobify/80 transition">
+              <i class="fa-solid fa-paper-plane mr-1.5"></i> Submit application
+            </button>
+          </form>
+          @endif
+        @else
+        <p class="text-sm text-gray-400 mt-3">Sign in to upload your CV and apply for this role.</p>
+        <a href="/login"
+          class="mt-4 inline-flex w-full items-center justify-center gap-2 bg-jobify text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-jobify/80 transition">
+          Login to apply
+        </a>
+        <a href="/register"
+          class="mt-2 inline-flex w-full items-center justify-center gap-2 bg-pill text-gray-200 text-sm font-semibold py-2.5 rounded-xl hover:bg-white/10 transition">
+          Create an account
+        </a>
+        @endauth
+      </x-card>
+
       <x-card class="p-6 space-y-3">
         <h2 class="text-sm font-semibold text-white">Contact employer</h2>
         <a href="mailto:{{$listing->email}}"

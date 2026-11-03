@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ApplicationController;
 use App\Http\Controllers\CompanyController;
 use App\Http\Controllers\ListingController;
 use App\Http\Controllers\UserController;
@@ -51,6 +52,9 @@ Route::delete('/listings/{listing}', [ListingController::class, 'destroy'])->mid
 
 // Manage Listings
 Route::get('/listings/manage', [ListingController::class, 'manage'])->middleware('auth');
+
+// Applications
+Route::post('/listings/{listing}/applications', [ApplicationController::class, 'store'])->middleware('auth');
 
 // Single Listing
 Route::get('/listings/{listing}', [ListingController::class, 'show']);
