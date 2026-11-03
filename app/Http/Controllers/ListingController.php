@@ -21,8 +21,13 @@ class ListingController extends Controller
     public function show(Listing $listing) {
         $listing->load('companyProfile');
 
+        $userApplication = auth()->check()
+            ? $listing->applications()->where('user_id', auth()->id())->first()
+            : null;
+
         return view('listings.show', [
-            'listing' => $listing
+            'listing' => $listing,
+            'userApplication' => $userApplication,
         ]);
     }
 

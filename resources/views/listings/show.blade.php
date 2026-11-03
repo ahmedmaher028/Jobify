@@ -118,6 +118,16 @@
         @auth
           @if($listing->user_id == auth()->id())
           <p class="text-sm text-gray-400 mt-3">You posted this job. Review candidates and update their status from your dashboard.</p>
+          @elseif($userApplication)
+          <p class="text-sm text-gray-400 mt-3">You applied for this role on {{ $userApplication->created_at->format('M j, Y') }}.</p>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="text-xs text-gray-500">Current status</span>
+            <x-status-badge :status="$userApplication->status" />
+          </div>
+          <a href="/applications"
+            class="mt-4 inline-flex w-full items-center justify-center gap-2 bg-pill text-gray-200 text-sm font-semibold py-2.5 rounded-xl hover:bg-white/10 transition">
+            <i class="fa-solid fa-clock-rotate-left text-xs"></i> View application history
+          </a>
           @else
           <p class="text-sm text-gray-400 mt-2">Send your CV to apply. You can track the status from your applications page.</p>
 

@@ -54,7 +54,10 @@ Route::delete('/listings/{listing}', [ListingController::class, 'destroy'])->mid
 Route::get('/listings/manage', [ListingController::class, 'manage'])->middleware('auth');
 
 // Applications
+Route::get('/applications', [ApplicationController::class, 'index'])->middleware('auth');
 Route::post('/listings/{listing}/applications', [ApplicationController::class, 'store'])->middleware('auth');
+Route::get('/applications/{application}/cv', [ApplicationController::class, 'downloadCv'])->middleware('auth');
+Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])->middleware('auth');
 
 // Single Listing
 Route::get('/listings/{listing}', [ListingController::class, 'show']);
