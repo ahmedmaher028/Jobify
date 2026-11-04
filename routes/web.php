@@ -56,6 +56,8 @@ Route::get('/listings/manage', [ListingController::class, 'manage'])->middleware
 // Applications
 Route::get('/applications', [ApplicationController::class, 'index'])->middleware('auth');
 Route::post('/listings/{listing}/applications', [ApplicationController::class, 'store'])->middleware('auth');
+Route::get('/listings/{listing}/applications', [ApplicationController::class, 'manage'])->middleware('auth');
+Route::patch('/applications/{application}/status', [ApplicationController::class, 'updateStatus'])->middleware('auth');
 Route::get('/applications/{application}/cv', [ApplicationController::class, 'downloadCv'])->middleware('auth');
 Route::delete('/applications/{application}', [ApplicationController::class, 'destroy'])->middleware('auth');
 

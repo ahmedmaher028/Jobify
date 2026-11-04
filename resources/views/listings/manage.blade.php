@@ -2,7 +2,7 @@
   <section class="pt-12 pb-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
     <div>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Manage Jobs</h1>
-      <p class="text-sm text-gray-500 mt-2">Review your listings and keep your job posts up to date.</p>
+      <p class="text-sm text-gray-500 mt-2">Review your listings, edit roles, and manage incoming applications.</p>
     </div>
     <a href="/listings/create"
       class="inline-flex items-center justify-center gap-2 bg-jobify text-white text-sm font-semibold px-4 py-2.5 rounded-xl hover:bg-jobify/80 transition">
@@ -35,6 +35,12 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
+          <a href="/listings/{{ $listing->id }}/applications"
+            class="inline-flex items-center gap-2 bg-pill text-gray-200 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-jobify hover:text-white transition">
+            <i class="fa-solid fa-users text-[11px]"></i>
+            Applications
+            <span class="bg-ink/60 text-gray-300 text-[10px] font-bold px-1.5 py-0.5 rounded">{{ $listing->applications_count }}</span>
+          </a>
           <a href="/listings/{{ $listing->id }}/edit"
             class="inline-flex items-center gap-2 bg-pill text-gray-200 text-xs font-semibold px-3 py-2 rounded-lg hover:bg-jobify hover:text-white transition">
             <i class="fa-solid fa-pen-to-square text-[11px]"></i> Edit

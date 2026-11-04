@@ -28,6 +28,7 @@ class ListingController extends Controller
         return view('listings.show', [
             'listing' => $listing,
             'userApplication' => $userApplication,
+            'applicationsCount' => $listing->applications()->count(),
         ]);
     }
 
@@ -118,7 +119,7 @@ class ListingController extends Controller
     // Manage Listings
     public function manage() {
         return view('listings.manage', [
-            'listings' => auth()->user()->listings()->with('companyProfile')->latest()->get()
+            'listings' => auth()->user()->listings()->with('companyProfile')->withCount('applications')->latest()->get()
         ]);
     }
 

@@ -118,6 +118,14 @@
         @auth
           @if($listing->user_id == auth()->id())
           <p class="text-sm text-gray-400 mt-3">You posted this job. Review candidates and update their status from your dashboard.</p>
+          <div class="mt-4 flex items-center justify-between bg-ink border border-white/5 rounded-xl px-4 py-3">
+            <span class="text-xs text-gray-500">Applications received</span>
+            <span class="text-sm font-bold text-white">{{ $applicationsCount }}</span>
+          </div>
+          <a href="/listings/{{ $listing->id }}/applications"
+            class="mt-3 inline-flex w-full items-center justify-center gap-2 bg-jobify text-white text-sm font-semibold py-2.5 rounded-xl hover:bg-jobify/80 transition">
+            <i class="fa-solid fa-users text-xs"></i> Manage applications
+          </a>
           @elseif($userApplication)
           <p class="text-sm text-gray-400 mt-3">You applied for this role on {{ $userApplication->created_at->format('M j, Y') }}.</p>
           <div class="mt-3 flex items-center justify-between gap-2">

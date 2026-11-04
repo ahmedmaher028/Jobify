@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Listing;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ApplicationController extends Controller
 {
@@ -46,6 +47,38 @@ class ApplicationController extends Controller
         ]);
 
         return redirect('/applications')->with('message', 'Application submitted successfully!');
+    }
+
+    // Show applications for a listing owned by the authenticated user
+    public function manage(Listing $listing)
+    {
+        if ($listing->user_id != auth()->id()) {
+            abort(403, 'Unauthorized Action');
+        }
+
+        $listing->load('companyProfile');
+        $applications = $listing->applications()->with('user')->latest()->get();
+
+        return view('applications.manage', [
+            'listing' => $listing,
+            'applications' => $applications,
+        ]);
+    }
+
+    // Update an application's status (listing owner only)
+    public function updateStatus(Request $request, Application $application)
+    {
+        if ($application->listing->user_id != auth()->id()) {
+            abort(403, 'Unauthorized Action');
+        }
+
+        $formFields = $request->validate([
+            'status' => ['required', Rule::in(array_keys(Application::STATUSES))],
+        ]);
+
+        $application->update($formFields);
+
+        return back()->with('message', 'Application status updated!');
     }
 
     // Download a CV (applicant or listing owner only)
