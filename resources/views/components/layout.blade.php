@@ -42,7 +42,7 @@
         <span class="text-xl font-extrabold tracking-tight text-white">Jobify<span class="text-jobify">.</span></span>
       </a>
 
-      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-400 absolute left-1/2 -translate-x-1/2">
+      <ul class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-400 absolute left-1/2 -translate-x-1/2">
         <li>
           <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
         </li>
@@ -78,7 +78,7 @@
       </div>
     </div>
 
-    <div class="md:hidden border-t border-white/5">
+    <div class="lg:hidden border-t border-white/5">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center gap-6 text-xs font-medium text-gray-400 overflow-x-auto">
         <a href="/" class="{{ request()->is('/') ? 'text-white' : 'hover:text-white transition' }}">Jobs</a>
         <a href="/companies" class="{{ request()->is('companies*') ? 'text-white' : 'hover:text-white transition' }}">Companies</a>
