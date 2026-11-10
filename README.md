@@ -70,3 +70,75 @@ flowchart LR
 6. **Applications** — `ApplicationController@store` validates and stores the CV under `storage/app/public/cvs`, then creates a `pending` application. Applicants track progress at `/applications`; listing owners review candidates and update status at `/listings/{listing}/applications`.
 7. **Authentication** — `UserController` handles registration, login, and logout with Laravel's session guard. Listing and application management routes use the `auth` middleware plus ownership checks in the controllers.
 8. **Uploads** — logos are saved to `storage/app/public/logos` and CVs to `storage/app/public/cvs`; run `php artisan storage:link` so they are publicly accessible.
+
+### Routes
+
+| Method | URI | Action | Access |
+| --- | --- | --- | --- |
+| `GET` | `/` | `ListingController@index` | Public |
+| `GET` | `/companies` | `CompanyController@index` | Public |
+| `GET` | `/companies/{company}` | `CompanyController@show` | Public |
+| `GET` | `/listings/create` | `ListingController@create` | Auth |
+| `POST` | `/listings` | `ListingController@store` | Auth |
+| `GET` | `/listings/{listing}` | `ListingController@show` | Public |
+| `GET` | `/listings/{listing}/edit` | `ListingController@edit` | Auth + owner |
+| `PUT` | `/listings/{listing}` | `ListingController@update` | Auth + owner |
+| `DELETE` | `/listings/{listing}` | `ListingController@destroy` | Auth + owner |
+| `GET` | `/listings/manage` | `ListingController@manage` | Auth |
+| `POST` | `/listings/{listing}/applications` | `ApplicationController@store` | Auth |
+| `GET` | `/listings/{listing}/applications` | `ApplicationController@manage` | Auth + owner |
+| `GET` | `/applications` | `ApplicationController@index` | Auth |
+| `PATCH` | `/applications/{application}/status` | `ApplicationController@updateStatus` | Auth + listing owner |
+| `GET` | `/applications/{application}/cv` | `ApplicationController@downloadCv` | Auth + applicant/owner |
+| `DELETE` | `/applications/{application}` | `ApplicationController@destroy` | Auth + applicant |
+| `GET` | `/register` | `UserController@create` | Guest |
+| `POST` | `/users` | `UserController@store` | Public |
+| `GET` | `/login` | `UserController@login` | Guest |
+| `POST` | `/users/authenticate` | `UserController@authenticate` | Public |
+| `POST` | `/logout` | `UserController@logout` | Auth |
+
+### Application Statuses
+
+```text
+pending -> reviewed -> interview -> offered
+   |          |           |
+   +----------+-----------+-----> rejected
+```
+
+| Status | Meaning |
+| --- | --- |
+| `pending` | Application submitted, awaiting review |
+| `reviewed` | Employer has reviewed the CV |
+| `interview` | Candidate moved to interview stage |
+| `offered` | Offer extended |
+| `rejected` | Application not selected |
+
+### Project Structure
+
+```text
+app/
+├── Http/Controllers/
+│   ├── ApplicationController.php  # Apply with CV, history, manage, statuses, CV download
+│   ├── CompanyController.php      # Company directory and profiles
+│   ├── ListingController.php      # Home page, CRUD, management, uploads, company linking
+│   └── UserController.php         # Register, login, logout
+└── Models/
+    ├── Application.php            # Application statuses, listing/user relations
+    ├── Company.php                # Company profile + logo URL accessor
+    ├── Listing.php                # Listing model, search/tag scope, logo fallback
+    └── User.php                   # User model + listings and applications relations
+database/
+├── factories/                     # Demo users and listings
+├── migrations/                    # users, listings, companies, applications, framework tables
+├── seeders/DatabaseSeeder.php     # Seeds John + Jane, 6 companies, 6 linked listings
+resources/views/
+├── applications/                  # index (history), manage (owner status tracking)
+├── companies/                     # index (directory), show (company profile)
+├── components/                    # layout, card, listing-card, listing-tags, status-badge, flash-message
+├── listings/                      # index, show, create, edit, manage
+├── partials/                      # _hero, _search
+└── users/                         # login, register
+routes/web.php                     # Web routes
+public/images/jobify.svg           # Career-growth brand logo (transparent background)
+public/images/companies/*.svg      # Seeded company logos
+```
