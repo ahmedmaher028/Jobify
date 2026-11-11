@@ -142,3 +142,137 @@ routes/web.php                     # Web routes
 public/images/jobify.svg           # Career-growth brand logo (transparent background)
 public/images/companies/*.svg      # Seeded company logos
 ```
+
+## Database ERD
+
+```mermaid
+erDiagram
+    USERS ||--o{ LISTINGS : creates
+    COMPANIES ||--o{ LISTINGS : has
+    USERS ||--o{ APPLICATIONS : submits
+    LISTINGS ||--o{ APPLICATIONS : receives
+
+    USERS {
+        bigint id PK
+        varchar name
+        varchar email UK
+        timestamp email_verified_at
+        varchar password
+        varchar remember_token
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    COMPANIES {
+        bigint id PK
+        varchar name UK
+        varchar slug UK
+        varchar logo
+        varchar website
+        varchar location
+        varchar industry
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    LISTINGS {
+        bigint id PK
+        bigint user_id FK
+        bigint company_id FK
+        varchar title
+        varchar logo
+        varchar tags
+        varchar company
+        varchar location
+        varchar email
+        varchar website
+        longtext description
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    APPLICATIONS {
+        bigint id PK
+        bigint listing_id FK
+        bigint user_id FK
+        varchar cv_path
+        text cover_letter
+        varchar status
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+The Mermaid diagram above maps the four application tables (`users`, `companies`, `listings`, `applications`) and their relationships. The MySQL schema mirrors these tables and intentionally excludes Laravel's auto-generated framework tables.
+
+## Getting Started
+
+### Requirements
+
+- PHP **8.3+**
+- Composer
+- MySQL **8.x** (or MariaDB 10.6+)
+
+### Installation
+
+```bash
+# 1. Install PHP dependencies
+composer install
+
+# 2. Create your environment file
+cp .env.example .env
+
+# 3. Generate the application key
+php artisan key:generate
+```
+
+### Configure MySQL
+
+Create the database:
+
+```sql
+CREATE DATABASE jobify CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Update `.env` with your MySQL credentials:
+
+```env
+APP_NAME=Jobify
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=jobify
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### Migrate, Seed & Serve
+
+```bash
+# Create the tables and seed demo data
+php artisan migrate --seed
+
+# Make uploaded logos and CVs publicly accessible
+php artisan storage:link
+
+# Start the development server
+php artisan serve
+```
+
+Open [http://localhost:8000](http://localhost:8000) in your browser.
+
+The seeder creates two demo accounts and six companies with linked listings:
+
+| Name | Role | Email | Password |
+| --- | --- | --- | --- |
+| John Doe | Employer (listing owner) | `john@gmail.com` | `password` |
+| Jane Applicant | Applicant | `jane@gmail.com` | `password` |
+
+Sign in as Jane to upload a CV and apply for a role, or sign in as John to review applications and update their statuses.
+
+### Running Tests
+
+```bash
+php artisan test
+```
